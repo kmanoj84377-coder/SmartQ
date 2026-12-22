@@ -41,10 +41,11 @@ export default function App() {
         <Route path="/staff" element={<Staff />} />
         <Route path="/console" element={<Console />} />
         <Route path="/checkin" element={<CheckIn />} /><Route path="/reports" element={<Reports />} /><Route path="/book" element={<Book />} />
-      </Routes>
+      <Route path="*" element={<div><h2>Page not found</h2></div>} /></Routes>
     </BrowserRouter>
   );
 }
+
 
 
 
