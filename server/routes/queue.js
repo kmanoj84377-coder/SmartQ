@@ -33,5 +33,13 @@ r.post('/:serviceId/next', auth('staff'), async (req, res) => {
   req.app.get('io').to(service).emit('nowServing', t.number);
   res.json(t);
 });
+r.get('/:serviceId/mine', auth('customer'), async (req, res) => {
+  const q = { service: req.params.serviceId, day: today() };
+  const t = await Token.findOne({ ...q, customer: req.user.id, status: { $in: ['waiting', 'called', 'serving', 'skipped'] } }).sort({ number: 1 });
+  if (!t) return res.json(null);
+  const ahead = await Token.countDocuments({ ...q, status: 'waiting', number: { $lt: t.number } });
+  res.json({ number: t.number, status: t.status, ahead });
+});
 export default r;
+
 

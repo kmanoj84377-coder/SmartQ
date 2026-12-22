@@ -11,7 +11,7 @@ export default function Queue() {
   const [services, setServices] = useState([]);
   const [id, setId] = useState('');
   const [now, setNow] = useState('-');
-  const [msg, setMsg] = useState('');
+  const [msg, setMsg] = useState(''); const [mine, setMine] = useState(null);
   useEffect(() => {
     if (role) api.get('/queue/services').then(r => { setServices(r.data); setId(r.data[0]?._id || ''); });
   }, []);
@@ -25,6 +25,14 @@ export default function Queue() {
     socket.on('connect', watch);
     socket.on('nowServing', setNow);
     return () => { socket.off('connect', watch); socket.off('nowServing', setNow); };
+  }, [id]);
+  useEffect(() => {
+    setMine(null);
+    if (!id || role !== 'customer') return;
+    const check = () => api.get(`/queue/${id}/mine`).then(r => setMine(r.data)).catch(() => {});
+    check();
+    const timer = setInterval(check, 3000);
+    return () => clearInterval(timer);
   }, [id]);
   const act = async a => {
     try {
@@ -42,6 +50,8 @@ export default function Queue() {
       {id && role === 'customer' && <button onClick={() => act('join')}>Join queue</button>}
       {id && role === 'staff' && <button onClick={() => act('next')}>Call next</button>}
       <p>{msg}</p>
+      {mine && <h3>Token {mine.number}: {mine.status === 'waiting' ? (mine.ahead <= 2 ? `Get ready! ${mine.ahead} ahead of you` : `${mine.ahead} ahead of you`) : mine.status === 'called' ? 'It is your turn!' : mine.status}</h3>}
     </div>
   );
 }
+
