@@ -8,6 +8,7 @@ import connectDB from './config/db.js';
 import authRoutes from './routes/auth.js';
 import queueRoutes from './routes/queue.js';
 import orgRoutes from './routes/org.js';
+import staffRoutes from './routes/staff.js';
 import catalogRoutes from './routes/catalog.js';
 
 const app = express();
@@ -18,8 +19,9 @@ app.use(helmet(), cors({ origin: process.env.CLIENT_URL }), express.json());
 app.use('/api/auth', authRoutes);
 app.use('/api/queue', queueRoutes);
 app.use('/api/org', orgRoutes);
+app.use('/api/staff', staffRoutes);
 app.use('/api/catalog', catalogRoutes);
-io.on('connection', s => s.on('watch', id => s.join(id)));
+io.on('connection', s => s.on('watch', id => { s.rooms.forEach(x => x !== s.id && s.leave(x)); s.join(id); }));
 
 await connectDB();
 server.listen(process.env.PORT, () => console.log('API running on port ' + process.env.PORT));
