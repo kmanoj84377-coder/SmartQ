@@ -15,7 +15,7 @@ r.get('/services', auth(), async (req, res) => {
   res.json(await Service.find(q));
 });
 r.get('/:serviceId/now', async (req, res) => {
-  const t = await Token.findOne({ service: req.params.serviceId, day: today(), status: 'called' }).sort({ number: -1 });
+  const t = await Token.findOne({ service: req.params.serviceId, day: today(), calledAt: { $ne: null } }).sort({ calledAt: -1 });
   res.json({ number: t?.number ?? '-' });
 });
 r.post('/:serviceId/join', auth('customer'), async (req, res) => {
@@ -28,9 +28,10 @@ r.post('/:serviceId/join', auth('customer'), async (req, res) => {
 r.post('/:serviceId/next', auth('staff'), async (req, res) => {
   const service = req.params.serviceId;
   if (!(await User.findOne({ _id: req.user.id, service }))) return res.status(403).json({ message: 'Not your service' });
-  const t = await Token.findOneAndUpdate({ service, day: today(), status: 'waiting' }, { status: 'called' }, { sort: { number: 1 }, returnDocument: 'after' });
+  const t = await Token.findOneAndUpdate({ service, day: today(), status: 'waiting' }, { status: 'called', calledAt: new Date() }, { sort: { number: 1 }, returnDocument: 'after' });
   if (!t) return res.status(404).json({ message: 'Queue is empty' });
   req.app.get('io').to(service).emit('nowServing', t.number);
   res.json(t);
 });
 export default r;
+
