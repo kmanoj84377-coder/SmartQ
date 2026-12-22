@@ -8,6 +8,7 @@ import connectDB from './config/db.js';
 import authRoutes from './routes/auth.js';
 import queueRoutes from './routes/queue.js';
 import orgRoutes from './routes/org.js';
+import catalogRoutes from './routes/catalog.js';
 
 const app = express();
 const server = createServer(app);
@@ -17,6 +18,7 @@ app.use(helmet(), cors({ origin: process.env.CLIENT_URL }), express.json());
 app.use('/api/auth', authRoutes);
 app.use('/api/queue', queueRoutes);
 app.use('/api/org', orgRoutes);
+app.use('/api/catalog', catalogRoutes);
 io.on('connection', s => s.on('watch', id => s.join(id)));
 
 await connectDB();
