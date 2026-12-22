@@ -6,15 +6,15 @@ import Organization from './pages/Organization';
 import Setup from './pages/Setup';
 import Staff from './pages/Staff';
 import Console from './pages/Console';
-import Book from './pages/Book'; import CheckIn from './pages/CheckIn';
+import Book from './pages/Book'; import CheckIn from './pages/CheckIn'; import Reports from './pages/Reports';
 
 const menu = {
   customer: ['queue', 'book', 'org'],
   staff: ['queue', 'console', 'checkin'],
-  orgadmin: ['org', 'setup', 'staff'],
+  orgadmin: ['org', 'setup', 'staff', 'reports'],
   superadmin: ['org']
 };
-const labels = { queue: 'Queue', book: 'Book', org: 'Organization', setup: 'Setup', staff: 'Staff', console: 'Console', checkin: 'Check-in' };
+const labels = { queue: 'Queue', book: 'Book', org: 'Organization', setup: 'Setup', staff: 'Staff', reports: 'Reports', console: 'Console', checkin: 'Check-in' };
 const getRole = () => {
   try { return JSON.parse(atob(localStorage.getItem('token').split('.')[1].replace(/-/g, '+').replace(/_/g, '/'))).role; }
   catch { return null; }
@@ -40,10 +40,11 @@ export default function App() {
         <Route path="/setup" element={<Setup />} />
         <Route path="/staff" element={<Staff />} />
         <Route path="/console" element={<Console />} />
-        <Route path="/checkin" element={<CheckIn />} /><Route path="/book" element={<Book />} />
+        <Route path="/checkin" element={<CheckIn />} /><Route path="/reports" element={<Reports />} /><Route path="/book" element={<Book />} />
       </Routes>
     </BrowserRouter>
   );
 }
+
 
 

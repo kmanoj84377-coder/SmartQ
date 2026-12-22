@@ -13,7 +13,7 @@ export default function Queue() {
   const [now, setNow] = useState('-');
   const [msg, setMsg] = useState(''); const [mine, setMine] = useState(null);
   useEffect(() => {
-    if (role) api.get('/queue/services').then(r => { setServices(r.data); setId(r.data[0]?._id || ''); });
+    if (role) api.get('/queue/services').then(r => { setServices(r.data); const q = new URLSearchParams(window.location.search).get('service'); setId(r.data.find(s => s._id === q)?._id || r.data[0]?._id || ''); });
   }, []);
   useEffect(() => {
     if (!id) return;
@@ -54,4 +54,5 @@ export default function Queue() {
     </div>
   );
 }
+
 
