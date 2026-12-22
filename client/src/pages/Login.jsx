@@ -6,7 +6,7 @@ export default function Login() {
   const send = async path => {
     try {
       const { data } = await api.post('/auth/' + path, f);
-      localStorage.setItem('token', data.token);
+      localStorage.setItem('token', data.token); window.dispatchEvent(new Event('auth'));
       setMsg('Logged in as ' + data.role);
     } catch (e) { setMsg(e.response?.data?.message || 'Server not reachable'); }
   };
@@ -23,3 +23,4 @@ export default function Login() {
     </div>
   );
 }
+
