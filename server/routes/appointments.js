@@ -39,10 +39,11 @@ r.patch('/:id', async (req, res) => {
   const { date, time } = req.body;
   const mine = { _id: req.params.id, customer: req.user.id, status: 'booked' };
   if (!(await Appointment.findOne(mine)) || !valid(date, time)) return res.status(400).json({ message: 'Choose a valid date and time' });
-  await takeSeat(res, seat => Appointment.findOneAndUpdate(mine, { date, time, seat }, { returnDocument: 'after' }));
+  await takeSeat(res, seat => Appointment.findOneAndUpdate(mine, { date, time, seat, $unset: { checkedInAt: 1 } }, { returnDocument: 'after' }));
 });
 r.delete('/:id', async (req, res) => {
-  await Appointment.updateOne({ _id: req.params.id, customer: req.user.id }, { status: 'cancelled' });
+  await Appointment.updateOne({ _id: req.params.id, customer: req.user.id, status: 'booked' }, { status: 'cancelled' });
   res.json({ ok: true });
 });
 export default r;
+

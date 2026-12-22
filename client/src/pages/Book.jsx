@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { api } from '../api';
+import { api } from '../api'; import { QRCodeSVG } from 'qrcode.react';
 
 export default function Book() {
   const [services, setServices] = useState([]);
@@ -36,7 +36,7 @@ export default function Book() {
       <p>{msg}</p>
       {mine.map(a => (
         <p key={a._id}>
-          {a.service?.name}: {a.date} {a.time}
+          <QRCodeSVG value={a._id} size={160} marginSize={2} /><br />{a.service?.name}: {a.date} {a.time}<br />Code: {a._id}<br />
           <button onClick={() => run(api.patch('/appointments/' + a._id, { date, time }), 'Rescheduled')}>Move to selected time</button>
           <button onClick={() => run(api.delete('/appointments/' + a._id), 'Cancelled')}>Cancel</button>
         </p>
@@ -44,3 +44,4 @@ export default function Book() {
     </div>
   );
 }
+
