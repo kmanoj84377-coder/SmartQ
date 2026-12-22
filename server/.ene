@@ -1,0 +1,4 @@
+PORT=5000
+MONGO_URI=mongodb://127.0.0.1:27017/smartq
+JWT_SECRET=paste_your_key_here
+CLIENT_URL=http://localhost:5173
