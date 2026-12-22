@@ -1,21 +1,31 @@
-:root { --bg: #f4f6fb; --card: #fff; --text: #1e293b; --line: #dbe2ee; --blue: #2563eb; }
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: 'Segoe UI', system-ui, sans-serif; text-align: center; }
-nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 14px; background: var(--blue); color: #fff; }
-nav a { color: #fff; text-decoration: none; font-weight: 600; }
-nav a:hover { text-decoration: underline; }
-#root > div { max-width: 720px; margin: 24px auto; padding: 24px; background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
-h1, h2 { color: var(--blue); }
-input, select, button { font: inherit; margin: 4px; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--line); }
-input, select { background: #fff; color: var(--text); }
-button { background: var(--blue); color: #fff; border: 0; cursor: pointer; }
-button:hover { filter: brightness(1.12); }
-p:has(button):has(b) { padding: 8px; border: 1px solid var(--line); border-radius: 8px; }
-svg, #reader { max-width: 100%; }
-p { overflow-wrap: anywhere; }
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@theme { --font-sans: 'Plus Jakarta Sans', system-ui, sans-serif; }
 
-@media (max-width: 480px) {
-  nav { font-size: 13px; gap: 6px; padding: 12px 6px; }
-  #root > div { margin: 12px 8px; padding: 14px; }
-  input, select { width: 100%; max-width: 100%; margin: 4px 0; }
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { @apply min-h-screen bg-slate-50 font-sans text-slate-800;
+    background-image: radial-gradient(at 0% 0%, #dbeafe, transparent 50%), radial-gradient(at 100% 10%, #ede9fe, transparent 45%);
+    background-attachment: fixed; }
+}
+@layer components {
+
+  /* Styles the existing app pages */
+  .app { @apply px-4 py-10 text-center; }
+  .app > div { @apply glass mx-auto max-w-3xl p-5 sm:p-8; }
+  .app > p { @apply text-slate-600; }
+  .app h1, .app h2 { @apply mb-4 text-2xl font-extrabold text-indigo-950 sm:text-3xl; }
+  .app h3 { @apply mt-4 text-lg font-bold; }
+  .app p { @apply my-3 break-words; }
+  .app input, .app select { @apply m-1 w-full rounded-xl border border-slate-200 bg-white px-4 py-2.5 focus:border-violet-500 focus:outline-2 focus:outline-violet-200 sm:w-auto; }
+  .app button { @apply btn m-1; }
+  .app svg, .app #reader { @apply mx-auto max-w-full; }
+}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; scroll-behavior: auto !important; } }
+
+@utility glass {
+  @apply rounded-3xl border border-white/70 bg-white/70 shadow-xl shadow-indigo-900/5 backdrop-blur-xl;
+}
+@utility btn {
+  @apply inline-flex cursor-pointer items-center justify-center gap-2 rounded-full bg-gradient-to-r from-blue-600 to-violet-600 px-5 py-2.5 font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-lg hover:shadow-violet-500/30;
 }
